@@ -11,7 +11,7 @@ We test whether two classical restoration methods, the dark channel prior (DCP) 
 <img src="https://img.shields.io/badge/evaluation-4--fold%20video%20CV-D97706">
 </p>
 
-**Contents:** [Main finding](#main-finding) · [Pipeline](#pipeline) · [Dataset](#dataset) · [Method](#method) · [Results](#results) · [Detailed results](#detailed-results) · [Figures](#figures) · [Hugging Face](#hugging-face) · [How to run](#how-to-run) · [Repository structure](#repository-structure) · [Limitations](#limitations) · [Team](#team)
+**Contents:** [Main finding](#main-finding) · [Pipeline](#pipeline) · [Dataset](#dataset) · [Method](#method) · [Results](#results) · [Detailed results](#detailed-results) · [Figures](#figures) · [Hugging Face](#hugging-face) · [How to run](#how-to-run) · [Repository structure](#repository-structure) · [Limitations](#limitations) · [Citation](#citation) · [Team](#team)
 
 ## Main finding
 
@@ -162,11 +162,11 @@ Each fold tests 4 videos it never saw in training. Tables show clean frames and 
 <details>
 <summary><b>Fold 0</b> · test videos 01, 20, 27, 43</summary>
 
-YOLO is strong here (clean AP50 0.847); DCP before YOLO gives moderate gains. The gate never switched on.
+YOLO is strong here (clean AP50 0.847). DCP before YOLO raises recall under smoke, but the frame-Dice effect is mixed: it helps mismatch L2 (0.708 → 0.764) and slightly lowers ambient L3 (0.822 → 0.805). The gate never switched on.
 
 **Detection** (`detection_ap50_recall.csv`)
 
-| Condition | AP50 none | AP50 DCP | AP50 CLAHE | recall both_clahe | recall det_dcp | recall none |
+| Condition | AP50 none | AP50 DCP | AP50 CLAHE | Recall (CLAHE → both) | Recall (DCP → YOLO) | Recall (none) |
 |---|---|---|---|---|---|---|
 | clean | 0.847 | 0.857 | 0.835 | 0.862 | 0.869 | 0.857 |
 | ambient L3 | 0.813 | 0.840 | 0.820 | 0.829 | 0.854 | 0.822 |
@@ -199,7 +199,7 @@ The largest gains: DCP before YOLO lifts heavy-smoke frame Dice the most of any 
 
 **Detection** (`detection_ap50_recall.csv`)
 
-| Condition | AP50 none | AP50 DCP | AP50 CLAHE | recall both_clahe | recall det_dcp | recall none |
+| Condition | AP50 none | AP50 DCP | AP50 CLAHE | Recall (CLAHE → both) | Recall (DCP → YOLO) | Recall (none) |
 |---|---|---|---|---|---|---|
 | clean | 0.777 | 0.788 | 0.759 | 0.778 | 0.814 | 0.798 |
 | ambient L3 | 0.549 | 0.783 | 0.649 | 0.672 | 0.805 | 0.560 |
@@ -232,7 +232,7 @@ The weakest fold: YOLO misses about a third of tools even on clean frames (clean
 
 **Detection** (`detection_ap50_recall.csv`)
 
-| Condition | AP50 none | AP50 DCP | AP50 CLAHE | recall both_clahe | recall det_dcp | recall none |
+| Condition | AP50 none | AP50 DCP | AP50 CLAHE | Recall (CLAHE → both) | Recall (DCP → YOLO) | Recall (none) |
 |---|---|---|---|---|---|---|
 | clean | 0.645 | 0.670 | 0.601 | 0.634 | 0.703 | 0.670 |
 | ambient L3 | 0.432 | 0.599 | 0.418 | 0.432 | 0.634 | 0.442 |
@@ -265,7 +265,7 @@ YOLO is strongest here (clean AP50 0.908). DCP helps heavy smoke but slightly lo
 
 **Detection** (`detection_ap50_recall.csv`)
 
-| Condition | AP50 none | AP50 DCP | AP50 CLAHE | recall both_clahe | recall det_dcp | recall none |
+| Condition | AP50 none | AP50 DCP | AP50 CLAHE | Recall (CLAHE → both) | Recall (DCP → YOLO) | Recall (none) |
 |---|---|---|---|---|---|---|
 | clean | 0.908 | 0.893 | 0.930 | 0.932 | 0.899 | 0.912 |
 | ambient L3 | 0.661 | 0.849 | 0.789 | 0.793 | 0.852 | 0.663 |
@@ -295,7 +295,7 @@ YOLO is strongest here (clean AP50 0.908). DCP helps heavy smoke but slightly lo
 
 **Detection** (`results/exp04/detection_ap50_recall.csv`): DCP raises YOLO recall under heavy smoke.
 
-| Condition | AP50 none | AP50 DCP | AP50 CLAHE | recall both_clahe | recall det_dcp | recall none |
+| Condition | AP50 none | AP50 DCP | AP50 CLAHE | Recall (CLAHE → both) | Recall (DCP → YOLO) | Recall (none) |
 |---|---|---|---|---|---|---|
 | clean | 0.809 | 0.815 | 0.800 | 0.818 | 0.833 | 0.823 |
 | ambient L1 | 0.801 | 0.819 | 0.793 | 0.809 | 0.837 | 0.815 |
@@ -370,7 +370,7 @@ YOLO is strongest here (clean AP50 0.908). DCP helps heavy smoke but slightly lo
 | Condition | Variant | Gain | 95% CI | p | Holm p | Improved | Sig. |
 |---|---|---|---|---|---|---|---|
 | clean | DCP → YOLO | 0.2995 | [-1.3772, 1.9102] | 0.7820 | 1.0000 | 7/16 |  |
-| clean | DCP → SAM 2 | -0.2551 | [-0.3550, -0.1625] | 0.0000 | 0.0024 | 0/16 | * |
+| clean | DCP → SAM 2 | -0.2551 | [-0.3550, -0.1625] | <0.0001 | 0.0024 | 0/16 | * |
 | clean | Gated (YOLO) | 0.0579 | [-0.5006, 0.5963] | 0.7213 | 1.0000 | 6/16 |  |
 | ambient L1 | DCP → YOLO | 0.6926 | [-1.4505, 3.3882] | 0.9799 | 1.0000 | 9/16 |  |
 | ambient L1 | DCP → SAM 2 | -0.1653 | [-0.3022, -0.0427] | 0.0443 | 1.0000 | 4/16 |  |
@@ -403,10 +403,10 @@ YOLO is strongest here (clean AP50 0.908). DCP helps heavy smoke but slightly lo
 | blood L1 | DCP → SAM 2 | -0.4027 | [-0.7085, -0.1323] | 0.0092 | 0.5787 | 3/16 |  |
 | blood L1 | Gated (YOLO) | -0.1231 | [-0.9271, 0.4960] | 0.9528 | 1.0000 | 5/16 |  |
 | blood L2 | DCP → YOLO | -0.7179 | [-2.6525, 1.5241] | 0.2114 | 1.0000 | 5/16 |  |
-| blood L2 | DCP → SAM 2 | -0.7482 | [-1.0640, -0.4666] | 0.0000 | 0.0024 | 0/16 | * |
+| blood L2 | DCP → SAM 2 | -0.7482 | [-1.0640, -0.4666] | <0.0001 | 0.0024 | 0/16 | * |
 | blood L2 | Gated (YOLO) | -1.0289 | [-2.3527, 0.0481] | 0.1688 | 1.0000 | 4/16 |  |
 | blood L3 | DCP → YOLO | -1.7708 | [-3.8581, 0.2297] | 0.1167 | 1.0000 | 4/16 |  |
-| blood L3 | DCP → SAM 2 | -0.6563 | [-0.9577, -0.3852] | 0.0000 | 0.0024 | 0/16 | * |
+| blood L3 | DCP → SAM 2 | -0.6563 | [-0.9577, -0.3852] | <0.0001 | 0.0024 | 0/16 | * |
 | blood L3 | Gated (YOLO) | -1.6648 | [-3.6070, -0.2068] | 0.1097 | 1.0000 | 3/16 |  |
 
 ### Comparison · which variant wins?
