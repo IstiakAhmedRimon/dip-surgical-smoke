@@ -488,7 +488,6 @@ The notebooks clone SAM 2 from GitHub and download the SAM 2.1 tiny checkpoint t
 ```
 dip-surgical-smoke/
 ├── README.md
-├── REVIEW.md                  # review of the extracted figures and tables
 ├── requirements.txt
 ├── .gitignore
 ├── notebooks/                 # executed Kaggle notebooks (Exp 02, Exp 03 × 4 folds, Exp 04)
