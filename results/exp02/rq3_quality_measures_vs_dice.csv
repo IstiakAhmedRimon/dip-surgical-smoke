@@ -1,0 +1,5 @@
+measure,spearman_dice,auroc_fail
+q_dark_channel,-0.050,0.554
+q_saturation,0.022,0.566
+q_rms_contrast,0.133,0.584
+q_laplacian_var,-0.205,0.600

@@ -1,0 +1,7 @@
+data/
+*.zip
+checkpoints/
+__pycache__/
+.ipynb_checkpoints/
+.env
+kaggle.json

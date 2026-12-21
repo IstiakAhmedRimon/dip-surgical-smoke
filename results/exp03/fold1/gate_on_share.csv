@@ -1,0 +1,14 @@
+cond,gate_on_share
+clean L0,0.0
+ambient L1,0.0
+ambient L2,0.0
+ambient L3,0.0
+diffusion L1,0.0
+diffusion L2,0.0
+diffusion L3,0.0
+mismatch L1,0.0
+mismatch L2,0.0
+mismatch L3,0.0
+blood L1,0.0
+blood L2,0.0
+blood L3,0.0

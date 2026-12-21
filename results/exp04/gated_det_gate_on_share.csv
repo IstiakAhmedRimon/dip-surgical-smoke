@@ -1,0 +1,14 @@
+cond,gate_on_share
+clean L0,0.40
+ambient L1,0.85
+ambient L2,1.00
+ambient L3,1.00
+diffusion L1,0.64
+diffusion L2,0.91
+diffusion L3,1.00
+mismatch L1,0.99
+mismatch L2,1.00
+mismatch L3,1.00
+blood L1,0.40
+blood L2,0.39
+blood L3,0.39

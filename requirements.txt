@@ -1,0 +1,10 @@
+ultralytics
+hydra-core
+iopath
+huggingface_hub
+opencv-python
+numpy
+pandas
+scipy
+matplotlib
+tqdm
